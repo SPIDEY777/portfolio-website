@@ -94,10 +94,22 @@ function ProjectCard({ project }) {
 
   const isBuilding = project.status === 'In Progress'
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      setIsFlipped(!isFlipped)
+    }
+  }
+
   return (
     <div 
       className={`project-card-container ${isFlipped ? 'flipped' : ''}`}
       onClick={handleToggleFlip}
+      onKeyDown={handleKeyDown}
+      tabIndex={0}
+      role="button"
+      aria-label={`${project.name} classified briefing card. Current status: ${project.status}. Click or press enter to read details.`}
+      aria-expanded={isFlipped}
     >
       <div className="project-card-inner">
         {/* FRONT: Manila Folder Dossier */}
@@ -150,14 +162,14 @@ function ProjectCard({ project }) {
                 </span>
               ))}
               {project.stack.length > 3 && (
-                <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', opacity: 0.6 }}>
+                <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', opacity: 0.65 }}>
                   +{project.stack.length - 3}
                 </span>
               )}
             </div>
 
             {/* Tap prompt for touch/accessibility */}
-            <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', opacity: 0.45 }}>
+            <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', opacity: 0.65 }}>
               [ CLICK TO READ ]
             </span>
           </div>

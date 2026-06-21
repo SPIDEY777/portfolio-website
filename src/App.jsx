@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import { content } from './data/content'
 import { gsap } from 'gsap'
-import Particles from 'react-tsparticles'
 import { loadFull } from 'tsparticles'
+
+const LazyParticles = lazy(() => import('react-tsparticles'))
 import { useTheme } from './hooks/useTheme'
 import UniverseSwitcher from './components/UniverseSwitcher'
 import Hero from './components/Hero'
@@ -285,28 +286,49 @@ function App() {
       <Navbar />
 
       {/* Dynamic Background Particles (re-rendered on universe change to load new theme settings) */}
-      <Particles 
-        key={universe}
-        id="tsparticles" 
-        init={particlesInit} 
-        options={getParticlesOptions()} 
-        style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1 }}
-      />
+      <Suspense fallback={null}>
+        <LazyParticles 
+          key={universe}
+          id="tsparticles" 
+          init={particlesInit} 
+          options={getParticlesOptions()} 
+          style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1 }}
+        />
+      </Suspense>
 
-      {/* Hero Section */}
-      <Hero />
+      {/* Main content wrapper */}
+      <main>
+        {/* Hero Section */}
+        <Hero />
 
-      {/* About/Details Section (Scroll Target) */}
-      <About />
+        {/* About/Details Section (Scroll Target) */}
+        <About />
 
-      {/* Skills Section */}
-      <Skills />
+        {/* Skills Section */}
+        <Skills />
 
-      {/* Projects Section */}
-      <Projects />
+        {/* Projects Section */}
+        <Projects />
 
-      {/* Contact Section */}
-      <Contact />
+        {/* Contact Section */}
+        <Contact />
+      </main>
+
+      {/* Footer */}
+      <footer style={{ 
+        padding: '3.5rem 1.5rem', 
+        textAlign: 'center', 
+        borderTop: '1px solid rgba(255, 255, 255, 0.05)', 
+        background: 'rgba(0, 0, 0, 0.25)',
+        fontFamily: 'var(--font-mono)',
+        fontSize: '0.8rem',
+        color: 'var(--text-primary)',
+        opacity: 0.7
+      }}>
+        <p style={{ margin: 0 }}>
+          &copy; {new Date().getFullYear()} Kunal Sharma. All Rights Reserved. Alternate-universe telemetry active.
+        </p>
+      </footer>
 
       {/* Universe switcher controls */}
       <UniverseSwitcher />

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useTheme } from '../hooks/useTheme'
 
-const SpiderIcon = ({ color, size = 20 }) => (
+const SpiderIcon = ({ color, size = 20, label }) => (
   <svg 
     width={size} 
     height={size} 
@@ -12,7 +12,10 @@ const SpiderIcon = ({ color, size = 20 }) => (
     strokeLinecap="round" 
     strokeLinejoin="round"
     style={{ transition: 'stroke 0.3s ease-in-out' }}
+    role="img"
+    aria-label={label}
   >
+    <title>{label}</title>
     {/* Body */}
     <circle cx="12" cy="12" r="2.5" fill={color} style={{ transition: 'fill 0.3s ease-in-out' }} />
     <circle cx="12" cy="7.5" r="1.5" fill={color} style={{ transition: 'fill 0.3s ease-in-out' }} />
@@ -43,6 +46,8 @@ export default function UniverseSwitcher() {
   return (
     <div 
       className="universe-switcher"
+      role="region"
+      aria-label="Universe switcher"
       style={{
         position: 'fixed',
         bottom: '2rem',
@@ -65,6 +70,9 @@ export default function UniverseSwitcher() {
             key={sw.id}
             onClick={() => switchUniverse(sw.id)}
             title={sw.tooltip}
+            aria-label={`Switch to ${sw.name} universe theme`}
+            aria-pressed={isActive}
+            className="universe-btn"
             style={{
               width: '42px',
               height: '42px',
@@ -92,7 +100,7 @@ export default function UniverseSwitcher() {
               }
             }}
           >
-            <SpiderIcon color={sw.accent} />
+            <SpiderIcon color={sw.accent} label={`${sw.name} spider icon`} />
           </button>
         )
       })}

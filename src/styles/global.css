@@ -1229,4 +1229,22 @@ section {
   }
 }
 
+/* --- Keyboard Accessibility Styles --- */
+:focus-visible {
+  outline: 2.5px solid var(--accent-primary) !important;
+  outline-offset: 4px !important;
+}
+
+/* Ensure project cards flip open when tab-focused inside */
+.project-card-container:focus-within .project-card-inner {
+  transform: rotateY(180deg);
+}
+
+.communicator-btn:focus-visible,
+.universe-btn:focus-visible,
+.form-input:focus-visible,
+.form-textarea:focus-visible {
+  outline-offset: 2px !important;
+}
+
 

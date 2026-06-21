@@ -7,7 +7,10 @@ const SpiderLogo = () => (
     viewBox="0 0 100 100" 
     fill="currentColor"
     style={{ transition: 'color var(--transition-normal)' }}
+    role="img"
+    aria-label="Spider Logo"
   >
+    <title>Spider Logo</title>
     {/* Body / Head */}
     <circle cx="50" cy="40" r="6" />
     <circle cx="50" cy="54" r="9" />
@@ -66,9 +69,9 @@ export default function Navbar() {
   ]
 
   return (
-    <>
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <a href="#hero" className="nav-logo" onClick={(e) => handleNavClick(e, '#hero')}>
+    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <nav style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center' }} aria-label="Main Navigation">
+        <a href="#hero" className="nav-logo" onClick={(e) => handleNavClick(e, '#hero')} aria-label="Kunal Sharma Home">
           <SpiderLogo />
           <span>KUNAL SHARMA</span>
         </a>
@@ -93,33 +96,39 @@ export default function Navbar() {
           className={`hamburger ${isMenuOpen ? 'open' : ''}`} 
           onClick={toggleMenu}
           aria-label="Toggle navigation menu"
+          aria-expanded={isMenuOpen}
         >
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
         </button>
+
+        {/* Mobile Drawer Overlay */}
+        <div 
+          className={`nav-mobile-overlay ${isMenuOpen ? 'open' : ''}`} 
+          onClick={toggleMenu}
+        />
+
+        {/* Mobile Sidebar Menu */}
+        <div 
+          className={`nav-mobile-menu ${isMenuOpen ? 'open' : ''}`}
+          role="navigation" 
+          aria-label="Mobile Navigation"
+          aria-hidden={!isMenuOpen}
+        >
+          {navItems.map((item, index) => (
+            <a 
+              key={index} 
+              href={item.id} 
+              className="nav-link"
+              style={{ fontSize: '1.2rem' }}
+              onClick={(e) => handleNavClick(e, item.id)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
       </nav>
-
-      {/* Mobile Drawer Overlay */}
-      <div 
-        className={`nav-mobile-overlay ${isMenuOpen ? 'open' : ''}`} 
-        onClick={toggleMenu}
-      />
-
-      {/* Mobile Sidebar Menu */}
-      <div className={`nav-mobile-menu ${isMenuOpen ? 'open' : ''}`}>
-        {navItems.map((item, index) => (
-          <a 
-            key={index} 
-            href={item.id} 
-            className="nav-link"
-            style={{ fontSize: '1.2rem' }}
-            onClick={(e) => handleNavClick(e, item.id)}
-          >
-            {item.label}
-          </a>
-        ))}
-      </div>
-    </>
+    </header>
   )
 }
