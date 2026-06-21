@@ -1153,6 +1153,38 @@ section {
   }
 }
 
+/* Classic spider silhouette cursor customizations */
+.custom-cursor.theme-classic {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  width: 24px;
+  height: 24px;
+}
+
+.custom-cursor.theme-classic.hovering {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.custom-cursor.theme-classic .cursor-spider-svg {
+  transition: fill 0.2s ease, filter 0.2s ease, width 0.2s ease, height 0.2s ease;
+  width: 100%;
+  height: 100%;
+}
+
+.custom-cursor.theme-classic.hovering .cursor-spider-svg {
+  fill: var(--accent-secondary) !important;
+  filter: drop-shadow(0 0 8px var(--accent-secondary)) !important;
+}
+
+.custom-cursor.theme-classic.hovering .cursor-spider-svg circle,
+.custom-cursor.theme-classic.hovering .cursor-spider-svg path {
+  fill: var(--accent-secondary) !important;
+  stroke: var(--accent-secondary) !important;
+}
+
 .symbiote-trail-dot {
   position: fixed;
   width: 16px;

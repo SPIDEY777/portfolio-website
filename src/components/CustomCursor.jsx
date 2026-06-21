@@ -16,6 +16,10 @@ export default function CustomCursor() {
     let lastTrailTime = 0
     const trailThrottle = 30 // ms between spawning trail elements
 
+    // Track coordinates for directional rotation
+    let lastX = 0
+    let lastY = 0
+
     const colors = ["#FF2D55", "#00D4FF", "#FFD700", "#9B5DE5", "#F15BB5"]
 
     // Symbiote trailing smear creator
@@ -62,7 +66,16 @@ export default function CustomCursor() {
     const onMouseMove = (e) => {
       if (!cursorRef.current) return
       const { clientX, clientY } = e
-      
+
+      // Compute vector for directional rotation
+      const deltaX = clientX - lastX
+      const deltaY = clientY - lastY
+
+      // Avoid huge initial jump/rotation on mount
+      const isFirstMove = lastX === 0 && lastY === 0
+      lastX = clientX
+      lastY = clientY
+
       // Instantly position the primary cursor using GSAP with centering translations
       gsap.to(cursorRef.current, {
         x: clientX,
@@ -72,6 +85,23 @@ export default function CustomCursor() {
         duration: 0.08,
         ease: 'power2.out'
       })
+
+      // Rotate spider icon if in classic theme
+      if (universe === 'classic' && !isFirstMove) {
+        const svg = cursorRef.current.querySelector('.cursor-spider-svg')
+        if (svg) {
+          const distance = Math.hypot(deltaX, deltaY)
+          if (distance > 1.5) {
+            // Compute angle in degrees. Adding 90 degrees since SVG spider points UP
+            const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90
+            gsap.to(svg, {
+              rotation: angle,
+              duration: 0.18,
+              ease: 'power1.out'
+            })
+          }
+        }
+      }
 
       // Generate trail elements if throttled limit reached
       const now = Date.now()
@@ -118,8 +148,32 @@ export default function CustomCursor() {
 
   return (
     <div 
-      className="custom-cursor" 
+      className={`custom-cursor theme-${universe}`} 
       ref={cursorRef} 
-    />
+    >
+      {universe === 'classic' && (
+        <svg 
+          viewBox="0 0 100 100" 
+          fill="none"
+          className="cursor-spider-svg"
+        >
+          {/* Body / Head */}
+          <circle cx="50" cy="40" r="7" fill="var(--accent-primary)" />
+          <circle cx="50" cy="56" r="11" fill="var(--accent-primary)" />
+          
+          {/* Left Legs */}
+          <path d="M46 38 C28 26, 20 40, 16 54" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          <path d="M44 47 C24 40, 18 52, 14 66" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          <path d="M44 56 C22 56, 16 68, 14 80" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          <path d="M46 65 C28 73, 22 82, 20 90" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          
+          {/* Right Legs */}
+          <path d="M54 38 C72 26, 80 40, 84 54" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          <path d="M56 47 C76 40, 82 52, 86 66" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          <path d="M56 56 C78 56, 84 68, 86 80" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          <path d="M54 65 C72 73, 78 82, 80 90" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        </svg>
+      )}
+    </div>
   )
 }
