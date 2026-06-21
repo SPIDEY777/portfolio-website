@@ -4,11 +4,11 @@ export const content = {
     title: "Brooklyn's One and Only Spider-Man & Creative Developer",
     alias: "Spider-Man",
     bio: "Just a kid from Brooklyn who got bitten by a radioactive spider. Now, when I'm not balancing school and saving the city, I design and build highly interactive web experiences that bend gravity.",
-    email: "kunalsharma.dev@gmail.com",
+    email: "s733749@gmail.com",
     socials: [
-      { name: "GitHub", url: "https://github.com" },
-      { name: "LinkedIn", url: "https://linkedin.com" },
-      { name: "Twitter", url: "https://twitter.com" }
+      { name: "GitHub", url: "https://github.com/SPIDEY777" },
+      { name: "LinkedIn", url: "https://www.linkedin.com/in/kunal-sharma-penetration-tester/" },
+      { name: "Twitter", url: "https://x.com/KUNALSHARMA_490" }
     ]
   },
   skills: [
