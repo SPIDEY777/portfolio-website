@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Creepster&family=Outfit:wght@400;600;800&family=Space+Mono&display=swap');
+
+:root {
+  /* Common Spacing & Borders */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-xxl: 4rem;
+
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+  
+  --border-radius-circle: 50%;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  
+  /* Fallback Base */
+  --bg-primary: #0A0A1A;
+  --accent-primary: #C1121F;
+  --accent-secondary: #1D3557;
+  --text-primary: #FFFFFF;
+  --font-display: 'Bangers', cursive, serif;
+}
+
+/* CLASSIC (Peter Parker) */
+:root[data-universe="classic"] {
+  --bg-primary: #0A0A1A;
+  --accent-primary: #C1121F;
+  --accent-secondary: #1D3557;
+  --text-primary: #FFFFFF;
+  --font-display: 'Bangers', cursive, serif;
+}
+
+/* SYMBIOTE (Venom) */
+:root[data-universe="symbiote"] {
+  --bg-primary: #000000;
+  --accent-primary: #39FF14;
+  --accent-secondary: #FFFFFF;
+  --text-primary: #E8E8E8;
+  --font-display: 'Creepster', cursive, sans-serif;
+}
+
+/* MILES (Spider-Verse) */
+:root[data-universe="miles"] {
+  --bg-primary: #1A0A2E;
+  --accent-primary: #FF2D55;
+  --accent-secondary: #00D4FF;
+  --text-primary: #FFFFFF;
+  --font-display: 'Bangers', cursive, sans-serif;
+}
+
+/* --- Glitch Overlay Effect --- */
+.glitch-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  animation: glitch-anim 0.4s linear forwards;
+}
+
+.glitch-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.05) 1px,
+    rgba(0, 0, 0, 0.35) 2px,
+    rgba(0, 0, 0, 0.35) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes glitch-anim {
+  0% {
+    backdrop-filter: invert(0) hue-rotate(0deg) contrast(1);
+    background: rgba(193, 18, 31, 0.2);
+    transform: translate(0) skew(0deg);
+  }
+  10% {
+    backdrop-filter: invert(0.8) hue-rotate(90deg) contrast(1.5);
+    background: rgba(57, 255, 20, 0.25);
+    transform: translate(-6px, 3px) skew(-4deg);
+  }
+  20% {
+    backdrop-filter: invert(0.2) hue-rotate(180deg) contrast(1);
+    transform: translate(6px, -3px) skew(3deg);
+  }
+  30% {
+    backdrop-filter: invert(1) hue-rotate(270deg) contrast(2);
+    background: rgba(255, 45, 85, 0.3);
+    transform: translate(-3px, -6px) skew(-6deg);
+  }
+  40% {
+    backdrop-filter: invert(0) hue-rotate(45deg) contrast(1);
+    transform: translate(4px, 4px) skew(2deg);
+  }
+  50% {
+    backdrop-filter: invert(0.9) hue-rotate(135deg) contrast(1.8);
+    background: rgba(0, 212, 255, 0.25);
+    transform: translate(-4px, 2px) skew(-3deg);
+  }
+  60% {
+    backdrop-filter: invert(0.1) hue-rotate(225deg) contrast(1.2);
+    transform: translate(3px, -4px) skew(5deg);
+  }
+  70% {
+    backdrop-filter: invert(0.8) hue-rotate(315deg) contrast(2.5);
+    background: rgba(193, 18, 31, 0.25);
+    transform: translate(-5px, 5px) skew(-2deg);
+  }
+  80% {
+    backdrop-filter: invert(0.3) hue-rotate(60deg) contrast(1.5);
+    transform: translate(5px, -2px) skew(4deg);
+  }
+  90% {
+    backdrop-filter: invert(0.9) hue-rotate(120deg) contrast(2);
+    background: rgba(57, 255, 20, 0.2);
+    transform: translate(-2px, -3px) skew(-5deg);
+  }
+  100% {
+    backdrop-filter: invert(0) hue-rotate(0deg) contrast(1);
+    background: transparent;
+    transform: translate(0) skew(0deg);
+  }
+}

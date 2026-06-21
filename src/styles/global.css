@@ -1,0 +1,134 @@
+/* --- CSS Resets & Base Styles --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* Base font size */
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+  letter-spacing: 0.05em;
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-primary);
+  border: none;
+  outline: none;
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+}
+
+/* Section styling */
+section {
+  padding: var(--spacing-xxl) 0;
+  position: relative;
+}
+
+/* Flex and Grid Utilities */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+}
+
+/* --- Responsive Breakpoints (Mobile-First) --- */
+
+/* Extra Small Devices (480px and up) */
+@media (min-width: 480px) {
+  html {
+    font-size: 16.5px;
+  }
+  
+  .container {
+    max-width: 450px;
+  }
+}
+
+/* Small Devices (Tablets, 768px and up) */
+@media (min-width: 768px) {
+  html {
+    font-size: 17px;
+  }
+
+  .container {
+    max-width: 720px;
+    padding-left: var(--spacing-xl);
+    padding-right: var(--spacing-xl);
+  }
+
+  section {
+    padding: calc(var(--spacing-xxl) * 1.5) 0;
+  }
+}
+
+/* Medium Devices (Desktops, 1024px and up) */
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+
+  .container {
+    max-width: 960px;
+  }
+}
+
+/* Large Devices (Large Desktops, 1440px and up) */
+@media (min-width: 1440px) {
+  html {
+    font-size: 19px;
+  }
+
+  .container {
+    max-width: 1320px;
+  }
+}
