@@ -5,16 +5,14 @@ import { gsap } from 'gsap'
 export default function CustomCursor() {
   const { universe } = useTheme()
   const cursorRef = useRef(null)
-  const [isTouchDevice, setIsTouchDevice] = useState(true)
+  const [isTouchDevice] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return window.matchMedia('(pointer: coarse)').matches
+  })
 
   useEffect(() => {
-    // Detect if pointer device is touch-based (coarse)
-    const touchCheck = window.matchMedia('(pointer: coarse)').matches
-    setIsTouchDevice(touchCheck)
+    if (isTouchDevice) return
 
-    if (touchCheck) return
-
-    const cursor = cursorRef.current
     let lastTrailTime = 0
     const trailThrottle = 30 // ms between spawning trail elements
 
@@ -62,12 +60,15 @@ export default function CustomCursor() {
 
     // Track mouse coordinates
     const onMouseMove = (e) => {
+      if (!cursorRef.current) return
       const { clientX, clientY } = e
       
-      // Instantly position the primary cursor using GSAP
-      gsap.to(cursor, {
+      // Instantly position the primary cursor using GSAP with centering translations
+      gsap.to(cursorRef.current, {
         x: clientX,
         y: clientY,
+        xPercent: -50,
+        yPercent: -50,
         duration: 0.08,
         ease: 'power2.out'
       })
@@ -87,6 +88,7 @@ export default function CustomCursor() {
 
     // Interactive hovering adjustments
     const onMouseOver = (e) => {
+      if (!cursorRef.current) return
       const target = e.target
       if (
         target.closest('a') || 
@@ -97,9 +99,9 @@ export default function CustomCursor() {
         target.closest('.project-card-container') ||
         target.closest('[role="button"]')
       ) {
-        cursor.classList.add('hovering')
+        cursorRef.current.classList.add('hovering')
       } else {
-        cursor.classList.remove('hovering')
+        cursorRef.current.classList.remove('hovering')
       }
     }
 
@@ -110,7 +112,7 @@ export default function CustomCursor() {
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('mouseover', onMouseOver)
     }
-  }, [universe])
+  }, [universe, isTouchDevice])
 
   if (isTouchDevice) return null
 
