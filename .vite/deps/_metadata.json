@@ -1,0 +1,60 @@
+{
+  "hash": "85945e6b",
+  "configHash": "a7206bfb",
+  "lockfileHash": "d7a2c643",
+  "browserHash": "a41f09ea",
+  "optimized": {
+    "gsap": {
+      "src": "../../node_modules/gsap/index.js",
+      "file": "gsap.js",
+      "fileHash": "7b19885e",
+      "needsInterop": false
+    },
+    "gsap/ScrollTrigger": {
+      "src": "../../node_modules/gsap/ScrollTrigger.js",
+      "file": "gsap_ScrollTrigger.js",
+      "fileHash": "f14de6e6",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "f7bf7e66",
+      "needsInterop": true
+    },
+    "react-tsparticles": {
+      "src": "../../node_modules/react-tsparticles/esm/index.js",
+      "file": "react-tsparticles.js",
+      "fileHash": "41d28d9e",
+      "needsInterop": false
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "92d84d8a",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "28c8c07a",
+      "needsInterop": true
+    },
+    "tsparticles": {
+      "src": "../../node_modules/tsparticles/esm/index.js",
+      "file": "tsparticles.js",
+      "fileHash": "91c3cd2f",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "esm-BR0IUjuj": {
+      "file": "esm-BR0IUjuj.js",
+      "isDynamicEntry": false
+    },
+    "react-BqAj8Ycd": {
+      "file": "react-BqAj8Ycd.js",
+      "isDynamicEntry": false
+    }
+  }
+}

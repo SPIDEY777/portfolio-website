@@ -1,13 +1,28 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { content } from './data/content'
 import { gsap } from 'gsap'
 import Particles from 'react-tsparticles'
 import { loadFull } from 'tsparticles'
 import { useTheme } from './hooks/useTheme'
 import UniverseSwitcher from './components/UniverseSwitcher'
+import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
 
 function App() {
   const { universe, isGlitching } = useTheme()
+  const [isMobile, setIsMobile] = useState(false)
+
+  // Track viewport size for mobile performance optimization
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   // Initialize tsParticles
   const particlesInit = async (main) => {
@@ -16,87 +31,219 @@ function App() {
 
   // Get particle options based on the active universe
   const getParticlesOptions = () => {
-    let particleColor = '#C1121F' // Classic red
-    let lineColor = '#1D3557'     // Classic blue
-
-    if (universe === 'symbiote') {
-      particleColor = '#39FF14'   // Toxic green
-      lineColor = '#ffffff'       // White
-    } else if (universe === 'miles') {
-      particleColor = '#FF2D55'   // Neon Pink
-      lineColor = '#00D4FF'       // Electric Cyan
-    }
-
-    return {
-      background: {
-        color: {
-          value: "transparent",
+    if (universe === 'classic') {
+      return {
+        background: {
+          color: {
+            value: "transparent",
+          },
         },
-      },
-      fpsLimit: 120,
-      interactivity: {
-        events: {
-          onClick: {
+        fpsLimit: 120,
+        interactivity: {
+          events: {
+            onClick: {
+              enable: true,
+              mode: "push",
+            },
+            onHover: {
+              enable: true,
+              mode: "grab",
+            },
+            resize: true,
+          },
+          modes: {
+            push: {
+              quantity: 4,
+            },
+            grab: {
+              distance: 140,
+              links: {
+                opacity: 0.4
+              }
+            },
+          },
+        },
+        particles: {
+          color: {
+            value: "#ffffff",
+          },
+          links: {
+            color: "#ffffff",
+            distance: 125,
             enable: true,
-            mode: "push",
+            opacity: 0.25,
+            width: 1,
           },
-          onHover: {
+          move: {
+            direction: "none",
             enable: true,
-            mode: "grab",
+            outModes: {
+              default: "bounce",
+            },
+            random: false,
+            speed: 1.2,
+            straight: false,
           },
-          resize: true,
-        },
-        modes: {
-          push: {
-            quantity: 4,
+          number: {
+            density: {
+              enable: true,
+              area: 800,
+            },
+            value: isMobile ? 30 : 60,
           },
-          grab: {
-            distance: 140,
-            links: {
-              opacity: 0.4
-            }
+          opacity: {
+            value: 0.4,
+          },
+          shape: {
+            type: "circle",
+          },
+          size: {
+            value: { min: 1, max: 3 },
           },
         },
-      },
-      particles: {
-        color: {
-          value: particleColor,
-        },
-        links: {
-          color: lineColor,
-          distance: 125,
-          enable: true,
-          opacity: 0.25,
-          width: 1,
-        },
-        move: {
-          direction: "none",
-          enable: true,
-          outModes: {
-            default: "bounce",
+        detectRetina: true,
+      }
+    } else if (universe === 'symbiote') {
+      return {
+        background: {
+          color: {
+            value: "transparent",
           },
-          random: false,
-          speed: universe === 'symbiote' ? 2.5 : 1.2, // Symbiote particles move faster/more erratic
-          straight: false,
         },
-        number: {
-          density: {
+        fpsLimit: 120,
+        interactivity: {
+          events: {
+            onClick: {
+              enable: true,
+              mode: "push",
+            },
+            onHover: {
+              enable: true,
+              mode: "bubble",
+            },
+            resize: true,
+          },
+          modes: {
+            push: {
+              quantity: 2,
+            },
+            bubble: {
+              distance: 180,
+              size: 24,
+              duration: 2,
+              opacity: 0.8,
+            },
+          },
+        },
+        particles: {
+          color: {
+            value: "#0a0a0a",
+          },
+          stroke: {
+            width: 2,
+            color: ["#39FF14", "#ffffff"],
+          },
+          move: {
+            direction: "none",
             enable: true,
-            area: 800,
+            outModes: {
+              default: "out",
+            },
+            random: true,
+            speed: 0.6,
+            straight: false,
           },
-          value: universe === 'symbiote' ? 80 : 50, // Symbiote has denser particles
+          number: {
+            density: {
+              enable: true,
+              area: 800,
+            },
+            value: isMobile ? 12 : 24,
+          },
+          opacity: {
+            value: { min: 0.6, max: 0.95 },
+          },
+          shape: {
+            type: "circle",
+          },
+          size: {
+            value: { min: 8, max: 18 },
+          },
         },
-        opacity: {
-          value: 0.5,
+        detectRetina: true,
+      }
+    } else {
+      // Miles theme: paint-splatter confetti style (triangles)
+      return {
+        background: {
+          color: {
+            value: "transparent",
+          },
         },
-        shape: {
-          type: "circle",
+        fpsLimit: 120,
+        interactivity: {
+          events: {
+            onClick: {
+              enable: true,
+              mode: "push",
+            },
+            onHover: {
+              enable: true,
+              mode: "repel",
+            },
+            resize: true,
+          },
+          modes: {
+            push: {
+              quantity: 4,
+            },
+            repel: {
+              distance: 100,
+              duration: 0.4,
+            },
+          },
         },
-        size: {
-          value: { min: 1, max: 3 },
+        particles: {
+          color: {
+            value: ["#FF2D55", "#00D4FF", "#FFD700", "#9B5DE5", "#F15BB5"],
+          },
+          move: {
+            direction: "none",
+            enable: true,
+            outModes: {
+              default: "out",
+            },
+            random: true,
+            speed: 2.0,
+            straight: false,
+          },
+          number: {
+            density: {
+              enable: true,
+              area: 800,
+            },
+            value: isMobile ? 35 : 70,
+          },
+          opacity: {
+            value: 0.85,
+          },
+          shape: {
+            type: "triangle",
+          },
+          size: {
+            value: { min: 3, max: 7 },
+          },
+          rotate: {
+            value: { min: 0, max: 360 },
+            direction: "random",
+            animation: {
+              enable: true,
+              speed: 5,
+            },
+          },
         },
-      },
-      detectRetina: true,
+        detectRetina: true,
+      }
     }
   }
 
@@ -130,116 +277,49 @@ function App() {
         id="tsparticles" 
         init={particlesInit} 
         options={getParticlesOptions()} 
-        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1 }}
+        style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1 }}
       />
 
-      {/* Header */}
-      <header className="container" style={{ padding: '2rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      {/* Header Overlay */}
+      <header className="container" style={{ 
+        position: 'absolute',
+        top: 0,
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: '100%',
+        padding: '1.5rem', 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        alignItems: 'center',
+        zIndex: 10
+      }}>
         <h1 style={{ 
-          fontSize: '2.5rem', 
+          fontSize: '2rem', 
           margin: 0, 
           color: 'var(--accent-primary)',
-          textShadow: '0 0 10px rgba(255, 255, 255, 0.1)',
-          transition: 'color var(--transition-normal)'
+          textShadow: '0 0 10px rgba(0, 0, 0, 0.5)',
+          transition: 'color var(--transition-normal)',
+          fontFamily: 'var(--font-display)',
+          letterSpacing: '1px'
         }}>
           {content.personalInfo.alias}
         </h1>
-        <div style={{ fontSize: '0.9rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-primary)', opacity: 0.8 }}>
-          CURRENT UNIVERSE: {universe.toUpperCase()}
+        <div style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-primary)', opacity: 0.9, textShadow: '0 0 8px rgba(0,0,0,0.5)' }}>
+          DIMENSION: {universe.toUpperCase()}
         </div>
       </header>
 
-      {/* Hero Content Section */}
-      <main className="container" style={{ padding: '3rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '3rem', minHeight: '80vh', justifyContent: 'center' }}>
-        <div style={{ maxWidth: '800px' }}>
-          <span className="welcome-subtitle" style={{ 
-            fontFamily: 'var(--font-mono)', 
-            color: 'var(--accent-primary)', 
-            letterSpacing: '3px',
-            textTransform: 'uppercase',
-            display: 'inline-block',
-            marginBottom: '1rem',
-            fontSize: '1rem',
-            transition: 'color var(--transition-normal)'
-          }}>
-            {content.personalInfo.name}
-          </span>
-          <h2 className="welcome-title" style={{ 
-            fontSize: 'calc(2.5rem + 2vw)', 
-            lineHeight: '1.05', 
-            marginBottom: '1.5rem',
-            color: 'var(--text-primary)',
-            transition: 'color var(--transition-normal)'
-          }}>
-            {content.personalInfo.title}
-          </h2>
-          <p className="welcome-bio" style={{ 
-            fontSize: '1.25rem', 
-            lineHeight: '1.7', 
-            color: 'var(--text-primary)', 
-            opacity: 0.85, 
-            marginBottom: '2rem' 
-          }}>
-            {content.personalInfo.bio}
-          </p>
+      {/* Hero Section */}
+      <Hero />
 
-          {/* Spidey Powers & Skills */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '3rem' }}>
-            {content.skills.flatMap(cat => cat.items).map((item, idx) => (
-              <span 
-                key={idx} 
-                className="skill-tag"
-                style={{
-                  padding: '0.5rem 1rem',
-                  fontSize: '0.9rem',
-                  fontFamily: 'var(--font-mono)',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid var(--accent-primary)',
-                  borderRadius: '2rem',
-                  color: 'var(--text-primary)',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
-                  transition: 'border var(--transition-normal), color var(--transition-normal)'
-                }}
-              >
-                {item}
-              </span>
-            ))}
-          </div>
+      {/* About/Details Section (Scroll Target) */}
+      <About />
 
-          {/* Social Links */}
-          <div style={{ display: 'flex', gap: '2rem' }}>
-            {content.personalInfo.socials.map((social) => (
-              <a 
-                key={social.name} 
-                href={social.url} 
-                target="_blank" 
-                rel="noreferrer"
-                style={{ 
-                  color: 'var(--accent-primary)', 
-                  fontWeight: 'bold', 
-                  fontSize: '1.1rem',
-                  fontFamily: 'var(--font-mono)',
-                  letterSpacing: '1px',
-                  textTransform: 'uppercase',
-                  borderBottom: '2px solid transparent',
-                  paddingBottom: '0.2rem',
-                  transition: 'color var(--transition-normal)'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.color = 'var(--accent-secondary)'
-                  e.currentTarget.style.borderBottomColor = 'var(--accent-secondary)'
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.color = 'var(--accent-primary)'
-                  e.currentTarget.style.borderBottomColor = 'transparent'
-                }}
-              >
-                {social.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </main>
+      {/* Skills Section */}
+      <Skills />
+
+      {/* Projects Section */}
+      <Projects />
 
       {/* Universe switcher controls */}
       <UniverseSwitcher />
