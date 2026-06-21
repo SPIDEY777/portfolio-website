@@ -26,6 +26,7 @@
   --font-primary: 'Outfit', sans-serif;
   --font-mono: 'Space Mono', monospace;
   --accent-glow: rgba(193, 18, 31, 0.15);
+  --nav-bg-scrolled: rgba(10, 10, 26, 0.8);
 }
 
 /* CLASSIC (Peter Parker) */
@@ -36,6 +37,7 @@
   --text-primary: #FFFFFF;
   --font-display: 'Bangers', cursive, serif;
   --accent-glow: rgba(193, 18, 31, 0.15);
+  --nav-bg-scrolled: rgba(10, 10, 26, 0.8);
 }
 
 /* SYMBIOTE (Venom) */
@@ -46,6 +48,7 @@
   --text-primary: #E8E8E8;
   --font-display: 'Creepster', cursive, sans-serif;
   --accent-glow: rgba(57, 255, 20, 0.15);
+  --nav-bg-scrolled: rgba(0, 0, 0, 0.85);
 }
 
 /* MILES (Spider-Verse) */
@@ -56,6 +59,7 @@
   --text-primary: #FFFFFF;
   --font-display: 'Bangers', cursive, sans-serif;
   --accent-glow: rgba(255, 45, 85, 0.15);
+  --nav-bg-scrolled: rgba(26, 10, 46, 0.8);
 }
 
 /* --- Glitch Overlay Effect --- */

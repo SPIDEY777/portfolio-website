@@ -10,6 +10,9 @@ import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
+import Loader from './components/Loader'
+import Navbar from './components/Navbar'
+import CustomCursor from './components/CustomCursor'
 
 function App() {
   const { universe, isGlitching } = useTheme()
@@ -272,6 +275,15 @@ function App() {
 
   return (
     <div className="portfolio-app" style={{ minHeight: '100vh', position: 'relative' }}>
+      {/* Page Loader overlay */}
+      <Loader />
+
+      {/* Custom trailing cursor (desktop-only) */}
+      <CustomCursor />
+
+      {/* Sticky/Blurred Navigation Bar */}
+      <Navbar />
+
       {/* Dynamic Background Particles (re-rendered on universe change to load new theme settings) */}
       <Particles 
         key={universe}
@@ -280,35 +292,6 @@ function App() {
         options={getParticlesOptions()} 
         style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1 }}
       />
-
-      {/* Header Overlay */}
-      <header className="container" style={{ 
-        position: 'absolute',
-        top: 0,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: '100%',
-        padding: '1.5rem', 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center',
-        zIndex: 10
-      }}>
-        <h1 style={{ 
-          fontSize: '2rem', 
-          margin: 0, 
-          color: 'var(--accent-primary)',
-          textShadow: '0 0 10px rgba(0, 0, 0, 0.5)',
-          transition: 'color var(--transition-normal)',
-          fontFamily: 'var(--font-display)',
-          letterSpacing: '1px'
-        }}>
-          {content.personalInfo.alias}
-        </h1>
-        <div style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-primary)', opacity: 0.9, textShadow: '0 0 8px rgba(0,0,0,0.5)' }}>
-          DIMENSION: {universe.toUpperCase()}
-        </div>
-      </header>
 
       {/* Hero Section */}
       <Hero />
