@@ -86,8 +86,8 @@ export default function CustomCursor() {
         ease: 'power2.out'
       })
 
-      // Rotate spider icon if in classic theme
-      if (universe === 'classic' && !isFirstMove) {
+      // Rotate spider icon inside the active cursor element
+      if (!isFirstMove) {
         const svg = cursorRef.current.querySelector('.cursor-spider-svg')
         if (svg) {
           const distance = Math.hypot(deltaX, deltaY)
@@ -151,29 +151,27 @@ export default function CustomCursor() {
       className={`custom-cursor theme-${universe}`} 
       ref={cursorRef} 
     >
-      {universe === 'classic' && (
-        <svg 
-          viewBox="0 0 100 100" 
-          fill="none"
-          className="cursor-spider-svg"
-        >
-          {/* Body / Head */}
-          <circle cx="50" cy="40" r="7" fill="var(--accent-primary)" />
-          <circle cx="50" cy="56" r="11" fill="var(--accent-primary)" />
-          
-          {/* Left Legs */}
-          <path d="M46 38 C28 26, 20 40, 16 54" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-          <path d="M44 47 C24 40, 18 52, 14 66" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-          <path d="M44 56 C22 56, 16 68, 14 80" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-          <path d="M46 65 C28 73, 22 82, 20 90" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-          
-          {/* Right Legs */}
-          <path d="M54 38 C72 26, 80 40, 84 54" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-          <path d="M56 47 C76 40, 82 52, 86 66" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-          <path d="M56 56 C78 56, 84 68, 86 80" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-          <path d="M54 65 C72 73, 78 82, 80 90" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
-        </svg>
-      )}
+      <svg 
+        viewBox="0 0 100 100" 
+        fill="none"
+        className="cursor-spider-svg"
+      >
+        {/* Body / Head */}
+        <circle cx="50" cy="40" r="7" fill="var(--accent-primary)" />
+        <circle cx="50" cy="56" r="11" fill="var(--accent-primary)" />
+        
+        {/* Left Legs */}
+        <path d="M46 38 C28 26, 20 40, 16 54" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        <path d="M44 47 C24 40, 18 52, 14 66" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        <path d="M44 56 C22 56, 16 68, 14 80" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        <path d="M46 65 C28 73, 22 82, 20 90" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        
+        {/* Right Legs */}
+        <path d="M54 38 C72 26, 80 40, 84 54" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        <path d="M56 47 C76 40, 82 52, 86 66" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        <path d="M56 56 C78 56, 84 68, 86 80" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+        <path d="M54 65 C72 73, 78 82, 80 90" stroke="var(--accent-primary)" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+      </svg>
     </div>
   )
 }

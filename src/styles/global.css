@@ -1128,15 +1128,14 @@ section {
   position: fixed;
   top: 0;
   left: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: var(--accent-primary);
-  box-shadow: 0 0 8px var(--accent-primary);
+  width: 24px;
+  height: 24px;
+  background-color: transparent !important;
+  box-shadow: none !important;
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, width 0.2s ease, height 0.2s ease;
+  transition: width 0.2s ease, height 0.2s ease;
   will-change: transform;
 }
 
@@ -1146,41 +1145,30 @@ section {
     cursor: none !important;
   }
   .custom-cursor.hovering {
-    width: 22px;
-    height: 22px;
-    background-color: var(--accent-secondary);
-    box-shadow: 0 0 14px var(--accent-secondary);
+    width: 32px !important;
+    height: 32px !important;
   }
 }
 
-/* Classic spider silhouette cursor customizations */
-.custom-cursor.theme-classic {
-  background-color: transparent !important;
-  box-shadow: none !important;
-  width: 24px;
-  height: 24px;
-}
-
-.custom-cursor.theme-classic.hovering {
-  background-color: transparent !important;
-  box-shadow: none !important;
-  width: 32px !important;
-  height: 32px !important;
-}
-
-.custom-cursor.theme-classic .cursor-spider-svg {
-  transition: fill 0.2s ease, filter 0.2s ease, width 0.2s ease, height 0.2s ease;
+.custom-cursor .cursor-spider-svg {
+  transition: fill 0.2s ease, filter 0.2s ease;
   width: 100%;
   height: 100%;
 }
 
-.custom-cursor.theme-classic.hovering .cursor-spider-svg {
-  fill: var(--accent-secondary) !important;
+.custom-cursor .cursor-spider-svg circle,
+.custom-cursor .cursor-spider-svg path {
+  fill: var(--accent-primary);
+  stroke: var(--accent-primary);
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.custom-cursor.hovering .cursor-spider-svg {
   filter: drop-shadow(0 0 8px var(--accent-secondary)) !important;
 }
 
-.custom-cursor.theme-classic.hovering .cursor-spider-svg circle,
-.custom-cursor.theme-classic.hovering .cursor-spider-svg path {
+.custom-cursor.hovering .cursor-spider-svg circle,
+.custom-cursor.hovering .cursor-spider-svg path {
   fill: var(--accent-secondary) !important;
   stroke: var(--accent-secondary) !important;
 }
